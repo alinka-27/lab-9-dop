@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С чего я начинала — лабораторные работы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff7fa; --bg-2: #ffedf3; --surface: #fffdfd; --surface-2: #ffe5ee;
+    --line: rgba(133,55,83,.13); --line-2: rgba(133,55,83,.23);
+    --accent: #ee9fb6; --accent-2: #c9577d; --glow: rgba(220,112,151,.32);
+    --text: #2a1a22; --text-2: rgba(42,26,34,.68);
+    --section-gap: clamp(56px, 7vw, 96px);
+    --bs-body-font-family: "Cormorant Garamond", Georgia, serif;
+    --bs-body-bg: var(--bg); --bs-body-color: var(--text); --bs-body-font-size: 1.2rem;
+    --bs-link-color-rgb: 201,87,125;
+  }
+  body { font-weight: 500; }
+  h1, h2, h3, .navbar-brand { font-family: "Playfair Display", Georgia, serif; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* меню */
+  .lab-nav { background: rgba(255,253,253,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .lab-nav .nav-link, .lab-nav .back-link { color: var(--text); font-weight: 700; font-size: 1.1rem; }
+  .lab-nav .nav-link:hover, .lab-nav .nav-link.active, .lab-nav .back-link:hover { color: var(--accent-2); }
+  .back-link { text-decoration: none; padding: .5rem 0; margin-right: 1.25rem; white-space: nowrap; }
+  .navbar-toggler:focus { box-shadow: 0 0 0 .2rem var(--glow); }
+
+  /* секции: одинаковые отступы сверху и снизу */
+  .page-section { padding-block: var(--section-gap); }
+  #works { padding-top: calc(var(--section-gap) + 56px); }
+  #choose { background: var(--bg-2); min-height: 560px; }
+  .section-title { font-size: clamp(1.8rem, 4.2vw, 2.9rem); text-align: center; margin-bottom: .6rem; }
+  .section-lead { text-align: center; color: var(--text-2); max-width: 46ch; margin: 0 auto 2.5rem; }
+
+  /* карусель по центру */
+  .lab-carousel { max-width: 780px; margin-inline: auto; padding-inline: 64px; }
+  .lab-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 24px 60px -34px var(--glow); }
+  .lab-num { display: inline-block; margin-bottom: .9rem; padding: .25rem 1rem; border-radius: 999px;
+    background: var(--surface-2); color: var(--accent-2); font-weight: 700; letter-spacing: .04em; font-size: 1rem; }
+  .lab-body { padding: clamp(28px, 4vw, 48px); text-align: center; }
+  .lab-body h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin-bottom: .6rem; }
+  .lab-body p { color: var(--text-2); margin-bottom: 1.2rem; }
+  .btn-rose { --bs-btn-bg: var(--accent-2); --bs-btn-border-color: var(--accent-2); --bs-btn-color: #fff;
+    --bs-btn-hover-bg: #b44a6c; --bs-btn-hover-border-color: #b44a6c; --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: #a3425f; --bs-btn-active-border-color: #a3425f; --bs-btn-border-radius: 999px;
+    --bs-btn-padding-x: 1.5rem; font-weight: 700; }
+  .btn-outline-rose { --bs-btn-color: var(--accent-2); --bs-btn-border-color: var(--accent-2); --bs-btn-hover-bg: var(--accent-2);
+    --bs-btn-hover-border-color: var(--accent-2); --bs-btn-hover-color: #fff; --bs-btn-active-bg: var(--accent-2);
+    --bs-btn-active-border-color: var(--accent-2); --bs-btn-border-radius: 999px; font-weight: 700; }
+  .carousel-control-prev, .carousel-control-next { width: 56px; opacity: 1; }
+  .carousel-control-prev-icon, .carousel-control-next-icon { filter: invert(42%) sepia(40%) saturate(1100%) hue-rotate(300deg); }
+  .carousel-indicators { position: static; margin: 1.4rem 0 0; flex-wrap: wrap; }
+  .carousel-indicators [data-bs-target] { background-color: var(--accent-2); }
+  .lab-progress { max-width: 780px; margin: 1.2rem auto 0; }
+  .progress { height: 8px; background: var(--surface-2); }
+  .progress-bar { background-color: var(--accent-2); }
+  #labCounter { text-align: center; color: var(--text-2); margin: .6rem 0 0; font-size: 1rem; }
+
+  /* выпадающий список */
+  .dropdown-menu { --bs-dropdown-link-active-bg: var(--accent-2); --bs-dropdown-link-hover-bg: var(--surface-2);
+    --bs-dropdown-border-radius: 18px; --bs-dropdown-border-color: var(--line-2);
+    min-width: min(92vw, 380px); padding: .6rem; box-shadow: 0 24px 60px -30px var(--glow); }
+  .dropdown-item { border-radius: 12px; padding: .55rem .9rem; white-space: normal; font-weight: 600; }
+  .dropdown-item:active { color: #fff; }
+
+  @media (max-width: 575.98px) { .lab-carousel { padding-inline: 40px; } .carousel-control-prev, .carousel-control-next { width: 40px; } }
+</style>
+</head>
+<body>
+
+<!-- МЕНЮ: слева «Вернуться на сайт», затем «Работы», справа «Выбрать лабораторную работу» -->
+<nav class="navbar navbar-expand-md fixed-top lab-nav">
+  <div class="container">
+    <a class="back-link" href="index.html">← Вернуться на сайт</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#labNav"
+            aria-controls="labNav" aria-expanded="false" aria-label="Открыть меню">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="labNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link active" href="#works">Работы</a></li>
+      </ul>
+      <ul class="navbar-nav ms-md-auto">
+        <li class="nav-item"><a class="nav-link" href="#choose" id="chooseLink">Выбрать лабораторную работу</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- РАЗДЕЛ 1: карусель -->
+<section class="page-section" id="works">
+  <div class="container">
+    <h1 class="section-title">Посмотрите, с чего я начинала</h1>
+    <p class="section-lead">Мои первые лабораторные работы: короткое описание и ссылка на готовый сайт.</p>
+
+    <div class="lab-carousel">
+      <div id="labCarousel" class="carousel slide" data-bs-ride="false">
+        <div class="carousel-inner" id="labSlides"></div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#labCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Предыдущая</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#labCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Следующая</span>
+        </button>
+        <div class="carousel-indicators" id="labIndicators"></div>
+      </div>
+    </div>
+
+    <div class="lab-progress">
+      <div class="progress" role="progressbar" aria-label="Позиция в карусели"><div class="progress-bar" id="labProgress" style="width:0%"></div></div>
+      <p id="labCounter"></p>
+    </div>
+  </div>
+</section>
+
+<!-- РАЗДЕЛ 2: выпадающий список со ссылками -->
+<section class="page-section" id="choose">
+  <div class="container text-center">
+    <h2 class="section-title">Выбрать лабораторную работу</h2>
+    <p class="section-lead">Откройте список и перейдите сразу к нужной работе.</p>
+    <div class="dropdown">
+      <button class="btn btn-rose btn-lg dropdown-toggle" type="button" id="labDropdownBtn"
+              data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Список лабораторных работ</button>
+      <ul class="dropdown-menu text-start" id="labMenu" aria-labelledby="labDropdownBtn"></ul>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+$(function () {
+
+  /* ===== РАБОТЫ: название, описание и ссылка ===== */
+  var works = [
+    { id: "1",   short: "ЛР 1 — Знакомство с HTML", title: "Знакомство с HTML",
+      text: "Первые страницы на чистом HTML: обязанности кота и рассказ о родном городе. Заголовки, списки, ссылки, картинки и горизонтальные линии.",
+      url: "https://alinka-27.github.io/lr-1/" },
+    { id: "2-3", short: "ЛР 2–3 — Вёрстка таблицами. Вёрстка DIV", title: "Вёрстка таблицами. Вёрстка DIV",
+      text: "Сравнение автомобилей в таблицах и страница на семантических блоках: details, figure, aside и progress.",
+      url: "https://alinka-27.github.io/Lab-2-3/" },
+    { id: "4",   short: "ЛР 4 — Селекторы CSS", title: "Селекторы CSS",
+      text: "Раскрашиваю страницу только через селекторы и собираю первую секцию сайта-визитки.",
+      url: "https://alinka-27.github.io/Laboratorka-4/" },
+    { id: "5",   short: "ЛР 5 — Позиционирование и Flexbox", title: "Позиционирование и Flexbox",
+      text: "Static, relative, absolute, fixed и z-index, а ещё секция «Мои достижения» из карточек, которые перестраиваются на телефоне.",
+      url: "https://alinka-27.github.io/Lab-5.-/" },
+    { id: "6",   short: "ЛР 6 — Сетка CSS Grid", title: "Сетка CSS Grid",
+      text: "Сложная сетка с именованными областями и адаптивная секция с технологиями, которыми я владею.",
+      url: "https://alinka-27.github.io/Lab-6.-/" },
+    { id: "7",   short: "ЛР 7 — Простые скрипты", title: "Простые скрипты",
+      text: "Первые функции на JavaScript: числа, строки, булевы значения, объекты, массивы, forEach и map.",
+      url: "https://alinka-27.github.io/lr-7/" },
+    { id: "8",   short: "ЛР 8 — Работа с DOM", title: "Работа с DOM",
+      text: "Список задач, который добавляет, удаляет и фильтрует дела и помнит их в localStorage, плюс бургер-меню.",
+      url: "https://alinka-27.github.io/lr-8.-/" },
+    { id: "9",   short: "ЛР 9 — Асинхронный JavaScript", title: "Асинхронный JavaScript",
+      text: "async/await, запросы fetch к открытым API и форма обратной связи для сбора отзывов.",
+      url: "https://alinka-27.github.io/lab-9.o/" },
+    { id: "10",  short: "ЛР 10 — jQuery", title: "Знакомство с jQuery",
+      text: "Селекторы и события jQuery: смена текста, раскраска списка, проверка формы и приветствие без перезагрузки страницы.",
+      url: "https://alinka-27.github.io/lr-10/" },
+    { id: "11",  short: "ЛР 11 — Адаптивная вёрстка с Bootstrap", title: "Адаптивная вёрстка с Bootstrap",
+      text: "Сетка Bootstrap из четырёх блоков, которая перестраивается на планшете и телефоне, а баннер уходит наверх.",
+      url: "https://alinka-27.github.io/Lr-11/" }
+  ];
+
+  /* ===== Строим карусель и список через jQuery ===== */
+  $.each(works, function (i, w) {
+    var $slide = $('<div class="carousel-item"></div>').toggleClass("active", i === 0).append(
+      $('<div class="lab-card"></div>').append(
+        $('<div class="lab-body"></div>').append(
+          $('<div class="lab-num"></div>').text("ЛР " + w.id.replace("-", "–")),
+          $("<h3></h3>").text(w.title),
+          $("<p></p>").text(w.text),
+          $('<a class="btn btn-rose" target="_blank" rel="noopener"></a>').attr("href", w.url).text("Открыть работу")
+        )
+      )
+    );
+    $("#labSlides").append($slide);
+
+    $("#labIndicators").append(
+      $('<button type="button" data-bs-target="#labCarousel"></button>')
+        .attr({ "data-bs-slide-to": i, "aria-label": "Работа " + (i + 1) })
+        .toggleClass("active", i === 0)
+    );
+
+    $("#labMenu").append(
+      $("<li></li>").append(
+        $('<a class="dropdown-item" target="_blank" rel="noopener"></a>').attr("href", w.url).text(w.short)
+      )
+    );
+  });
+
+  /* ===== Прогресс и счётчик ===== */
+  var $car = $("#labCarousel");
+  function sync(i) {
+    $("#labProgress").css("width", ((i + 1) / works.length * 100) + "%");
+    $("#labCounter").text("Работа " + (i + 1) + " из " + works.length);
+  }
+  $car.on("slid.bs.carousel", function (e) { sync(e.to); });
+  sync(0);
+
+  /* ===== Меню: плавный переход, закрытие бургера, выпадающий список ===== */
+  var dropdown = bootstrap.Dropdown.getOrCreateInstance($("#labDropdownBtn")[0]);
+
+  $('.lab-nav a[href^="#"]').on("click", function (e) {
+    e.preventDefault();
+    var target = $(this.hash);
+    var menu = $("#labNav");
+    if (menu.hasClass("show")) bootstrap.Collapse.getOrCreateInstance(menu[0]).hide();
+
+    $("html, body").animate({ scrollTop: target.offset().top - 56 }, 450, function () {
+      if (target.is("#choose")) dropdown.show();      // список выпадает сам
+    });
+  });
+
+  /* Подсветка пункта меню при прокрутке */
+  $(window).on("scroll", function () {
+    var mid = $(window).scrollTop() + $(window).height() / 2;
+    var id = mid >= $("#choose").offset().top ? "#choose" : "#works";
+    $('.lab-nav .nav-link').each(function () { $(this).toggleClass("active", $(this).attr("href") === id); });
+  });
+});
+</script>
+</body>
+</html>
